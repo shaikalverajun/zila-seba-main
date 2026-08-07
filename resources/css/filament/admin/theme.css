@@ -1,0 +1,474 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../../../../vendor/spykapps/theme-edinburgh/resources/css/edinburgh.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+@theme {
+    --font-sans: 'Hind Siliguri', 'Noto Sans Bengali', 'Outfit', sans-serif;
+}
+
+/* Premium Admin Theme CSS */
+:root {
+    --fi-border-radius: 1.25rem;
+}
+
+/* Global Background */
+body {
+    background-color: #f3f4f6 !important;
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(160, 100%, 75%, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(200, 100%, 75%, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+}
+
+/* Glassmorphism */
+.fi-sidebar {
+    background-color: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+.fi-topbar {
+    background-color: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03) !important;
+}
+
+.fi-main {
+    background-color: transparent !important;
+}
+
+/* Card Enhancements */
+.fi-ta-content, .fi-wi-stats-overview-stat, .fi-wi-chart {
+    border-radius: 1.5rem !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(12px) !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fi-ta-content:hover, .fi-wi-stats-overview-stat:hover, .fi-wi-chart:hover {
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.08) !important;
+    transform: translateY(-2px);
+}
+
+.fi-fo-component {
+    border-radius: 1.25rem !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.02) !important;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Button Enhancements */
+.fi-btn {
+    border-radius: 1rem !important;
+    font-weight: 700 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.fi-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.15) !important;
+}
+.fi-btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* Quick Action Custom Cards */
+.quick-action-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.75rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-action-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, var(--tw-gradient-from) 0%, transparent 100%);
+    opacity: 0.1;
+    z-index: 0;
+    transition: opacity 0.3s;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.06);
+}
+
+.quick-action-card:hover::before {
+    opacity: 0.2;
+}
+
+.quick-action-icon {
+    position: relative;
+    z-index: 1;
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quick-action-card:hover .quick-action-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.quick-action-text {
+    position: relative;
+    z-index: 1;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #1e293b;
+}
+
+/* Custom Advanced Stats */
+.adv-stat-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border: 1px solid rgba(226,232,240,0.8);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.adv-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.adv-stat-bg {
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, var(--tw-gradient-from) 0%, transparent 70%);
+    opacity: 0.15;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.adv-stat-icon-wrapper {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Animations */
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fi-main > div {
+    animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Sidebar Premium Overrides */
+.fi-sidebar-nav {
+    max-height: calc(100vh - 4.5rem) !important;
+    overflow-y: auto !important;
+    padding: 1.25rem 1rem 3rem 1rem !important;
+}
+
+/* Slim Premium Scrollbar */
+.fi-sidebar-nav::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+.fi-sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+.fi-sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(16, 185, 129, 0.15);
+    border-radius: 9999px;
+}
+.fi-sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(16, 185, 129, 0.4);
+}
+
+/* Sidebar Item General Styles */
+.fi-sidebar-item {
+    margin-bottom: 0.35rem !important;
+}
+
+.fi-sidebar-item-button {
+    padding: 0.625rem 0.875rem !important;
+    border-radius: 0.875rem !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Hover Micro-animations and Highlight */
+.fi-sidebar-item-button:hover {
+    background-color: rgba(16, 185, 129, 0.06) !important; /* emerald subtle */
+    transform: translateX(4px);
+}
+
+.fi-sidebar-item-button:hover .fi-sidebar-item-icon {
+    color: #10b981 !important; /* emerald 500 */
+    transform: scale(1.1);
+}
+
+/* Active Selected Menu Item Style */
+.fi-sidebar-item-active > .fi-sidebar-item-button {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.02) 100%) !important;
+    border: 1px solid rgba(16, 185, 129, 0.15) !important;
+    position: relative;
+    box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.08) !important;
+}
+
+/* Active Border Left Indicator */
+.fi-sidebar-item-active > .fi-sidebar-item-button::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 60%;
+    width: 4px;
+    background-color: #10b981;
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-icon {
+    color: #10b981 !important;
+    transform: scale(1.1);
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-label {
+    font-weight: 700 !important;
+    color: #065f46 !important; /* dark emerald */
+}
+
+/* Collapsible Navigation Group Headers */
+.fi-sidebar-group {
+    margin-top: 1.25rem !important;
+    border-top: 1px solid rgba(226, 232, 240, 0.5);
+    padding-top: 1rem !important;
+}
+
+/* First group doesn't need top border */
+.fi-sidebar-group:first-of-type {
+    margin-top: 0.25rem !important;
+    border-top: none;
+    padding-top: 0 !important;
+}
+
+.fi-sidebar-group-header {
+    border-radius: 0.75rem !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: all 0.25s ease !important;
+    position: relative;
+}
+
+.fi-sidebar-group-header:hover {
+    background-color: rgba(100, 116, 139, 0.05) !important;
+}
+
+.fi-sidebar-group-label {
+    font-size: 0.65rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: #475569 !important;
+    transition: color 0.25s ease;
+}
+
+.fi-sidebar-group-header:hover .fi-sidebar-group-label {
+    color: #1e293b !important;
+}
+
+/* Collapsible header icons */
+.fi-sidebar-group-icon, .fi-sidebar-group-button svg {
+    color: #64748b !important;
+    width: 1.1rem !important;
+    height: 1.1rem !important;
+    margin-right: 0.5rem !important;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.fi-sidebar-group-header:hover .fi-sidebar-group-icon,
+.fi-sidebar-group-header:hover .fi-sidebar-group-button svg {
+    color: #10b981 !important;
+}
+
+/* Icon Highlight in selected active parent menu */
+.fi-sidebar-group:has(.fi-sidebar-item-active) .fi-sidebar-group-icon,
+.fi-sidebar-group:has(.fi-sidebar-item-active) .fi-sidebar-group-button svg {
+    color: #10b981 !important;
+}
+
+.fi-sidebar-group:has(.fi-sidebar-item-active) .fi-sidebar-group-label {
+    color: #0f766e !important;
+    font-weight: 900 !important;
+}
+
+/* ─── Per-Group Color Accents via nth-of-type ─── */
+
+/* 1. MARKETPLACE & COMMERCE — emerald */
+.fi-sidebar-group:nth-of-type(1) .fi-sidebar-group-icon,
+.fi-sidebar-group:nth-of-type(1) .fi-sidebar-group-button > svg:first-child {
+    color: #10b981 !important;
+}
+.fi-sidebar-group:nth-of-type(1) .fi-sidebar-group-header:hover {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.06) 0%, transparent 100%) !important;
+}
+
+/* 2. COMMUNITY CORNER — rose */
+.fi-sidebar-group:nth-of-type(2) .fi-sidebar-group-icon,
+.fi-sidebar-group:nth-of-type(2) .fi-sidebar-group-button > svg:first-child {
+    color: #f43f5e !important;
+}
+.fi-sidebar-group:nth-of-type(2) .fi-sidebar-group-header:hover {
+    background: linear-gradient(90deg, rgba(244, 63, 94, 0.06) 0%, transparent 100%) !important;
+}
+
+/* 3. CONTENT MANAGEMENT — indigo */
+.fi-sidebar-group:nth-of-type(3) .fi-sidebar-group-icon,
+.fi-sidebar-group:nth-of-type(3) .fi-sidebar-group-button > svg:first-child {
+    color: #6366f1 !important;
+}
+.fi-sidebar-group:nth-of-type(3) .fi-sidebar-group-header:hover {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.06) 0%, transparent 100%) !important;
+}
+
+/* 4. SERVICE DIRECTORY — sky */
+.fi-sidebar-group:nth-of-type(4) .fi-sidebar-group-icon,
+.fi-sidebar-group:nth-of-type(4) .fi-sidebar-group-button > svg:first-child {
+    color: #0ea5e9 !important;
+}
+.fi-sidebar-group:nth-of-type(4) .fi-sidebar-group-header:hover {
+    background: linear-gradient(90deg, rgba(14, 165, 233, 0.06) 0%, transparent 100%) !important;
+}
+
+/* 5. JOB PORTAL — violet */
+.fi-sidebar-group:nth-of-type(5) .fi-sidebar-group-icon,
+.fi-sidebar-group:nth-of-type(5) .fi-sidebar-group-button > svg:first-child {
+    color: #8b5cf6 !important;
+}
+.fi-sidebar-group:nth-of-type(5) .fi-sidebar-group-header:hover {
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.06) 0%, transparent 100%) !important;
+}
+
+/* 6. LOCATION DATABASE — amber */
+.fi-sidebar-group:nth-of-type(6) .fi-sidebar-group-icon,
+.fi-sidebar-group:nth-of-type(6) .fi-sidebar-group-button > svg:first-child {
+    color: #f59e0b !important;
+}
+.fi-sidebar-group:nth-of-type(6) .fi-sidebar-group-header:hover {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.06) 0%, transparent 100%) !important;
+}
+
+/* 7. SECURITY & ACCESS — red */
+.fi-sidebar-group:nth-of-type(7) .fi-sidebar-group-icon,
+.fi-sidebar-group:nth-of-type(7) .fi-sidebar-group-button > svg:first-child {
+    color: #ef4444 !important;
+}
+.fi-sidebar-group:nth-of-type(7) .fi-sidebar-group-header:hover {
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.06) 0%, transparent 100%) !important;
+}
+
+/* 8. SYSTEM CONFIG — slate */
+.fi-sidebar-group:nth-of-type(8) .fi-sidebar-group-icon,
+.fi-sidebar-group:nth-of-type(8) .fi-sidebar-group-button > svg:first-child {
+    color: #64748b !important;
+}
+.fi-sidebar-group:nth-of-type(8) .fi-sidebar-group-header:hover {
+    background: linear-gradient(90deg, rgba(100, 116, 139, 0.06) 0%, transparent 100%) !important;
+}
+
+/* 9. SUPPORT — teal */
+.fi-sidebar-group:nth-of-type(9) .fi-sidebar-group-icon,
+.fi-sidebar-group:nth-of-type(9) .fi-sidebar-group-button > svg:first-child {
+    color: #14b8a6 !important;
+}
+.fi-sidebar-group:nth-of-type(9) .fi-sidebar-group-header:hover {
+    background: linear-gradient(90deg, rgba(20, 184, 166, 0.06) 0%, transparent 100%) !important;
+}
+
+/* Responsive sidebar fixes for offcanvas drawer */
+@media (max-width: 1024px) {
+    .fi-sidebar {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(25px) !important;
+        -webkit-backdrop-filter: blur(25px) !important;
+    }
+}
+
+/* User Profile Menu & Dropdown Styling */
+.fi-dropdown-panel {
+    border-radius: 1.5rem !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12), 0 0 15px rgba(16, 185, 129, 0.05) !important;
+    backdrop-filter: blur(20px) !important;
+    padding: 0.5rem !important;
+    overflow: hidden !important;
+}
+
+.fi-user-menu .fi-dropdown-header,
+.fi-dropdown-header {
+    padding: 0.875rem 1rem !important;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(99, 102, 241, 0.05) 100%) !important;
+    border-radius: 1.125rem !important;
+    margin-bottom: 0.375rem !important;
+    border: 1px solid rgba(16, 185, 129, 0.12) !important;
+}
+
+.fi-dropdown-list-item-button,
+.fi-dropdown-list-item {
+    border-radius: 0.875rem !important;
+    padding: 0.625rem 0.875rem !important;
+    font-weight: 700 !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.fi-dropdown-list-item-button:hover,
+.fi-dropdown-list-item:hover {
+    background-color: rgba(16, 185, 129, 0.08) !important;
+    color: #10b981 !important;
+    transform: translateX(4px);
+}
+
+.fi-topbar .fi-avatar, .fi-avatar, .fi-user-avatar {
+    border-radius: 9999px !important;
+    box-shadow: 0 0 0 2.5px #10b981, 0 4px 14px rgba(16, 185, 129, 0.3) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.fi-topbar .fi-avatar:hover, .fi-avatar:hover, .fi-user-avatar:hover {
+    transform: scale(1.08) rotate(3deg);
+    box-shadow: 0 0 0 3.5px #059669, 0 6px 20px rgba(16, 185, 129, 0.45) !important;
+}
+
+
